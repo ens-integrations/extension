@@ -1,3 +1,6 @@
+// Patches ethers' provider prototypes so that ENS lookups go through the ENS
+// Universal Resolver, which ENSv2 names require.
+import "@ensdomains/ethers-patch-v5"
 import { BigNumber } from "ethers"
 import { getAddress, hexDataLength, hexZeroPad } from "ethers/lib/utils"
 import ChainService from "../../chain"
