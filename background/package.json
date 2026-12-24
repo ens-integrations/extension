@@ -24,8 +24,10 @@
     "watch": "webpack --mode=development --watch"
   },
   "dependencies": {
+    "@ensdomains/ethers-patch-v5": "0.0.5",
     "@ethersproject/abstract-provider": "5.7.0",
     "@ethersproject/abstract-signer": "5.7.0",
+    "@ethersproject/hash": "5.7.0",
     "@ethersproject/networks": "5.7.1",
     "@ethersproject/properties": "5.7.0",
     "@ethersproject/providers": "5.7.2",

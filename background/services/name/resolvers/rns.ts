@@ -1,5 +1,8 @@
+// Not from ethers' `utils`: the ENS patch imported in ens.ts replaces that
+// `namehash` with one that doesn't normalize names.
+import { namehash } from "@ethersproject/hash"
 import { JsonRpcProvider } from "@ethersproject/providers"
-import { Contract, utils, constants } from "ethers"
+import { Contract, constants } from "ethers"
 import type { AddressOnNetwork, NameOnNetwork } from "../../../accounts"
 import { NameResolver } from "../name-resolver"
 import logger from "../../../lib/logger"
@@ -37,7 +40,7 @@ export default function rnsResolver(): NameResolver<"RNS"> {
     name,
     network,
   }: NameOnNetwork): Promise<AddressOnNetwork | undefined> => {
-    const nameHash = utils.namehash(name)
+    const nameHash = namehash(name)
     const resolverAddress = await rnsRegistryContract.resolver(nameHash)
 
     if (resolverAddress === constants.AddressZero) {
@@ -86,7 +89,7 @@ export default function rnsResolver(): NameResolver<"RNS"> {
       address,
       network,
     }: AddressOnNetwork): Promise<NameOnNetwork | undefined> {
-      const reverseRecordHash = utils.namehash(
+      const reverseRecordHash = namehash(
         `${stripHexPrefix(address)}.addr.reverse`,
       )
 
